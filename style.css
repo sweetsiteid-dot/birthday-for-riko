@@ -1,0 +1,613 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#080808;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 50% 0%,#333 0%,#151515 35%,#080808 75%,#000 100%);
+    z-index:-2;
+}
+
+/* =========================
+   OPENING
+========================= */
+
+#opening{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    background:
+    radial-gradient(circle at center,rgba(255,255,255,.09),transparent 55%);
+}
+
+.opening-content{
+    animation:fadeUp 1.2s ease;
+}
+
+.big-heart{
+    font-size:85px;
+    margin-bottom:20px;
+    color:white;
+    text-shadow:0 0 30px rgba(255,255,255,.3);
+    animation:heartbeat 2s infinite;
+}
+
+.opening-date{
+    letter-spacing:6px;
+    font-size:.8rem;
+    color:#aaa;
+    margin-bottom:15px;
+}
+
+#opening h1{
+    font-family:'Playfair Display',serif;
+    font-size:3.2rem;
+    font-weight:600;
+    margin-bottom:12px;
+    color:white;
+}
+
+#opening p{
+    color:#bdbdbd;
+    margin-bottom:35px;
+    font-size:1rem;
+}
+
+#openBtn{
+    border:1px solid white;
+    padding:16px 42px;
+    border-radius:999px;
+    background:white;
+    color:#080808;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+}
+
+#openBtn:hover{
+    background:transparent;
+    color:white;
+    box-shadow:0 0 25px rgba(255,255,255,.15);
+    transform:translateY(-4px);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+#mainContent{
+    display:none;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.06);
+    filter:blur(100px);
+    border-radius:50%;
+}
+
+.hero-content{
+    max-width:700px;
+    position:relative;
+    animation:fadeUp 1.2s ease;
+}
+
+.from{
+    color:#aaa;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    font-size:.8rem;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:4.5rem;
+    line-height:1.1;
+    margin-bottom:20px;
+    font-family:'Playfair Display',serif;
+    font-weight:600;
+    letter-spacing:-1px;
+}
+
+.hero h3{
+    font-size:1.6rem;
+    margin-bottom:25px;
+    font-weight:400;
+    color:#ddd;
+}
+
+.subtitle{
+    color:#aaa;
+    font-size:1rem;
+    line-height:1.9;
+    margin-bottom:35px;
+}
+
+#memoryBtn{
+    border:1px solid white;
+    border-radius:999px;
+    padding:16px 45px;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    background:white;
+    color:#080808;
+    transition:.4s;
+}
+
+#memoryBtn:hover{
+    background:transparent;
+    color:white;
+    transform:translateY(-4px);
+}
+
+/* =========================
+   MEMORIES
+========================= */
+
+.memories{
+    padding:110px 20px;
+    text-align:center;
+}
+
+.memories h2{
+    font-family:'Playfair Display',serif;
+    font-size:2.6rem;
+    font-weight:500;
+    margin-bottom:12px;
+}
+
+.memories p{
+    color:#999;
+    margin-bottom:45px;
+    font-size:.95rem;
+}
+
+/* SLIDER */
+
+.slider{
+    width:320px;
+    margin:auto;
+}
+
+.slides{
+    width:320px;
+    height:460px;
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+    border-radius:8px;
+    background:#171717;
+}
+
+.slide{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+    opacity:0;
+    transform:scale(1.04);
+    transition:1s ease;
+    filter:grayscale(15%);
+}
+
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+.dots{
+    margin-top:25px;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    background:#555;
+    border-radius:50%;
+    display:inline-block;
+    margin:0 5px;
+    transition:.3s;
+}
+
+.dot.active{
+    background:white;
+    transform:scale(1.4);
+}
+
+/* =========================
+   BIRTHDAY MESSAGE
+========================= */
+
+.counter{
+    padding:90px 20px;
+    display:flex;
+    justify-content:center;
+}
+
+.counter-card{
+    max-width:750px;
+    width:100%;
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.10),
+        rgba(255,255,255,.025)
+    );
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    padding:55px 45px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 20px 70px rgba(0,0,0,.35);
+}
+
+.birthday-date{
+    font-size:.8rem;
+    letter-spacing:6px;
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.counter-card h2{
+    font-family:'Playfair Display',serif;
+    font-size:2rem;
+    font-weight:500;
+    line-height:1.5;
+    margin-bottom:25px;
+}
+
+.counter-card p{
+    color:#ccc;
+    font-size:.95rem;
+    line-height:2;
+    margin-bottom:15px;
+}
+
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+    padding:110px 20px;
+}
+
+.letter h2{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:2.7rem;
+    font-weight:500;
+    margin-bottom:45px;
+}
+
+.letter-box{
+    max-width:850px;
+    margin:auto;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-radius:12px;
+    padding:50px;
+    line-height:2.1;
+    color:#ddd;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.letter-box p{
+    margin-bottom:23px;
+    font-size:.95rem;
+}
+
+.ending-text{
+    text-align:center;
+    font-weight:500;
+    font-size:1.1rem !important;
+    color:white;
+    margin-top:35px;
+}
+
+.signature{
+    margin-top:45px;
+    text-align:right;
+    border-top:1px solid rgba(255,255,255,.15);
+    padding-top:25px;
+}
+
+.signature span{
+    color:#999;
+    font-size:.85rem;
+}
+
+.signature h3{
+    font-family:'Playfair Display',serif;
+    font-size:1.8rem;
+    font-weight:500;
+    margin-top:8px;
+    color:white;
+}
+
+.signature p{
+    color:#999;
+    margin-top:5px;
+}
+
+/* =========================
+   ENDING
+========================= */
+
+.ending-section{
+    padding:120px 20px;
+    text-align:center;
+    background:
+    radial-gradient(circle at center,rgba(255,255,255,.07),transparent 60%);
+}
+
+.ending-section h2{
+    font-family:'Playfair Display',serif;
+    font-size:2.8rem;
+    font-weight:500;
+    line-height:1.5;
+    margin-bottom:20px;
+}
+
+.ending-section p{
+    color:#aaa;
+    line-height:2;
+    margin-bottom:30px;
+}
+
+.final-heart{
+    font-size:65px;
+    margin:30px 0;
+    color:white;
+    animation:heartbeat 2s infinite;
+}
+
+.final-signature{
+    font-family:'Playfair Display',serif;
+    font-size:1.1rem;
+    color:#ddd !important;
+}
+
+#musicBtn{
+    border:1px solid white;
+    padding:15px 38px;
+    border-radius:999px;
+    background:white;
+    color:#080808;
+    cursor:pointer;
+    font-weight:600;
+    transition:.4s;
+}
+
+#musicBtn:hover{
+    background:transparent;
+    color:white;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,.22);
+    animation:float 10s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+/* =========================
+   FALLING ANIMATION
+========================= */
+
+.falling{
+    position:fixed;
+    top:-50px;
+    pointer-events:none;
+    z-index:9999;
+    color:white;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes heartbeat{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    #opening h1{
+        font-size:2.5rem;
+    }
+
+    .big-heart{
+        font-size:70px;
+    }
+
+    .hero h1{
+        font-size:3.2rem;
+    }
+
+    .hero h3{
+        font-size:1.3rem;
+    }
+
+    .subtitle{
+        font-size:.9rem;
+    }
+
+    .memories h2{
+        font-size:2.1rem;
+    }
+
+    .slider{
+        width:290px;
+    }
+
+    .slides{
+        width:290px;
+        height:430px;
+    }
+
+    .counter-card{
+        padding:35px 25px;
+    }
+
+    .counter-card h2{
+        font-size:1.65rem;
+    }
+
+    .counter-card p{
+        font-size:.88rem;
+    }
+
+    .letter{
+        padding:80px 18px;
+    }
+
+    .letter h2{
+        font-size:2.2rem;
+    }
+
+    .letter-box{
+        padding:28px 23px;
+        line-height:2;
+    }
+
+    .letter-box p{
+        font-size:.88rem;
+    }
+
+    .ending-section h2{
+        font-size:2.1rem;
+    }
+
+}
+
+@media(max-width:380px){
+
+    .hero h1{
+        font-size:2.7rem;
+    }
+
+    .slider,
+    .slides{
+        width:270px;
+    }
+
+    .slides{
+        height:400px;
+    }
+
+    .counter-card h2{
+        font-size:1.4rem;
+    }
+
+  }
